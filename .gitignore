@@ -1,0 +1,4 @@
+Libs/
+/.release/
+/.env
+/.env.*
