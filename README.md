@@ -5,68 +5,79 @@
 [![CurseForge version](https://img.shields.io/curseforge/v/1921776)](https://www.curseforge.com/wow/addons/choochoo-follow)
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/1921776)](https://www.curseforge.com/wow/addons/choochoo-follow)
 
-Follow train addon for **WoW Forever** (Interface 16001).
+ChooChoo helps your group travel together as a follow train in **WoW Forever
+1.60.1**. Players need ChooChoo installed to send and receive requests and
+appear in the train.
 
-- **Follow me!** – ask your group to follow you (train button, key binding or `/choo req`).
-- **Accept** – a WoW-style dialog appears for allowed senders (any combination of group members, guild members and friends – default: friends – or nobody). `FollowUnit` is protected in the Forever client, so following runs through a secure `/follow` button: click **Follow** in the dialog, use the key binding, or a macro with `/click ChooChooFollowButton`.
-- **Chain mode** – new followers attach to the last wagon instead of the locomotive.
-- **Break alerts** – sound and on-screen warning when somebody in your train stops following, plus a distance warning before WoW drops the follow (~28 yd). The wagon that falls behind or loses the train is warned too (can be switched off).
-- **Train display** – small movable frame in three styles: stylised locomotive and wagons, boxes with names, or a minimal row with initials only (maximum length adjustable). It can grow right, left or from the centre. Optionally shown outside a group; disabling the display does not disable following or alerts. Wagons in class colours (default) or state colours. Border/background, train length and header buttons can be switched off; optionally hidden in combat. Couplings grow longer with distance, turn orange past the warning distance and red (with a gap) when broken. Trains longer than 10 wagons are shown as an excerpt (locomotive, last wagon, you and your neighbours, every break) with "+N" boxes for the rest. Its header has **Decouple**, **Follow me!**, **Follow target** and **Follow again** buttons. Mouse buttons and modifiers for following a wagon, requesting followers and decoupling are individually configurable. By default: left-click a wagon to follow, right-click a wagon behind you to decouple it, right-click the locomotive to decouple all wagons behind you, and left-click your own wagon or the frame for **Follow me!**. In combat only colours and couplings update; wagons move after combat (secure buttons).
-- **Decouple** – WoW does not let anyone stop someone else's follow, so the wagons behind you (or one wagon, by clicking it) get an alert with a **Stop** button (secure `/follow player`; also available as key binding or `/click ChooChooStopButton`). The intended stop does not raise a break alert and the coupling turns grey.
-- **Key bindings** (*Key Bindings → AddOns → ChooChoo*): Follow me!, accept / follow again, follow target, stop following, decouple all.
-- **Train emote** – your character does the `/train` emote when somebody couples on behind you (max. every 10 s, can be switched off).
-- **Confirmation sounds** – distinct short sounds when a follow request or decoupling request is sent; controlled by the sound option.
-- Options in *ESC → Options → AddOns → ChooChoo* (tabs: General, Train display, Alerts); minimap and addon compartment clicks open the options. All options can be reset to defaults; positions are retained.
+## Installation
 
-Only players using ChooChoo are part of the train (the addons talk to each other via addon messages).
+When a package is available, install [ChooChoo Follow on CurseForge](https://www.curseforge.com/wow/addons/choochoo-follow),
+or extract an addon release ZIP into `World of Warcraft/_forever_/Interface/AddOns/`.
+The resulting folder should contain `ChooChoo/ChooChoo.toc`. Restart the game
+after installing a new addon.
+
+GitHub's automatically generated source archives are not addon release ZIPs
+and do not include the required libraries.
+
+## Getting started
+
+1. Open ChooChoo's options via the minimap button or **Esc → Options → AddOns
+   → ChooChoo**.
+2. In a group, click **Follow me!** in the train display to send a request.
+3. Eligible players receive a dialog. Each player must click **Follow**, use
+   the corresponding key binding, or use the follow macro to start following.
+
+By default, requests from friends in your group are allowed. In the options you
+can choose any combination of friends, guild members and group members, or
+disable requests. Chain mode lets you follow the last wagon instead of the
+locomotive.
+
+## Features
+
+- **Train display:** Choose a locomotive and wagons, named boxes, or a minimal
+  row of initials. Move the display, choose its growth direction, and adjust
+  its size, colours and visibility. Long trains show an excerpt around
+  important wagons. During combat, wagon positions update after combat ends.
+- **Alerts:** Receive a sound and on-screen warning when a follow breaks, and
+  a distance warning when position information is available. The train display
+  also shows the state of its couplings.
+- **Decouple:** Ask one or more wagons behind you to stop following. They
+  receive a request and can stop using its **Stop** button or their key
+  binding; ChooChoo cannot stop another player's character automatically.
+- **Controls:** Follow a wagon, request followers or ask wagons to decouple
+  using the train display. Mouse buttons and modifiers are configurable.
+  Additional key bindings are under **Key Bindings → AddOns → ChooChoo**.
+- **Options:** Configure the minimap button, request permissions, sounds,
+  optional train emote and combat visibility. Resetting options preserves
+  display positions.
+
+By default, left-click a wagon to follow it, right-click a wagon behind you to
+request decoupling, or right-click the locomotive to request decoupling all
+wagons behind you. Left-click your own wagon or the frame to request followers.
+These mouse bindings can be changed in the options.
+
+## Commands and macros
+
+| Command | Action |
+|---|---|
+| `/choo req [name]` | Request followers from the group or one player |
+| `/click ChooChooFollowButton` | Accept a request or follow again |
+| `/choo decouple [name]` | Ask all wagons behind you, or one wagon, to stop following |
+| `/click ChooChooStopButton` | Stop following |
+| `/choo train` | Show or hide the train display |
+| `/choo options` | Open options |
+| `/choo status` | Show known follow states |
+| `/choo debug` | Toggle diagnostic messages |
+
+## Feedback and contributions
+
+Report bugs and suggest features in [GitHub Issues](https://github.com/sebastian-x86/choochoo/issues).
+For development and pull requests, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
 ChooChoo's own source and generated media are licensed under GPL-3.0-only; see
-`LICENSE`. Embedded third-party libraries have their own licensing terms.
-
-ChooChoo uses an unmodified copy of
-[LibDataBroker-1.1](https://github.com/tekkub/libdatabroker-1-1) for its
-minimap integration. Its repository has no license file, and its
-[CurseForge listing](https://www.curseforge.com/wow/addons/libdatabroker-1-1)
+[`LICENSE`](LICENSE). Embedded third-party libraries have their own terms.
+[LibDataBroker-1.1](https://github.com/tekkub/libdatabroker-1-1) has no license
+file in its repository, and its [CurseForge listing](https://www.curseforge.com/wow/addons/libdatabroker-1-1)
 states "All Rights Reserved". Permission to redistribute it remains unconfirmed.
-
-## Commands
-
-| Command | Action |
-|---|---|
-| `/choo req [name]` | Request follow (whole group or one player) |
-| `/click ChooChooFollowButton` | Accept request / follow again (macro; slash commands cannot start following) |
-| `/choo decouple [name]` | Ask all wagons behind you (or one wagon) to stop following |
-| `/choo debug` | Toggle debug output in chat (also in the options) |
-| `/choo train` | Show/hide train display |
-| `/choo options` | Open options |
-| `/choo status` | Print known follow states |
-
-## Issues
-
-Roadmap, bugs and outstanding verification are tracked in
-[GitHub Issues](https://github.com/sebastian-x86/choochoo/issues).
-Hiding the train display in combat has been verified in game.
-
-## Beta release preparation
-
-The planned first version is `0.1.0-beta`; see `CHANGELOG.md`. Release
-verification is tracked in [issue #9](https://github.com/sebastian-x86/choochoo/issues/9).
-
-GitHub Actions runs the Lua mock tests and luacheck on pushes and pull requests.
-The release workflow runs the same checks before packaging. A manual run of
-**Package and release** saves a test package as a workflow artifact without
-uploading; pushing an annotated version tag such as `0.1.0-beta` triggers an
-upload to CurseForge.
-Add the CurseForge API token as the repository Actions secret `CF_API_KEY` before
-releasing; never commit the token. The BigWigsMods packager replaces
-`@project-version@` from the tag.
-
-## Development
-
-- Libraries are fetched by the CurseForge packager (`.pkgmeta`). For local testing they are placed in `Libs/` (git-ignored).
-- Lint: `luacheck .`; mock tests: `lua5.1 tests/options.lua` and `lua5.1 tests/behavior.lua`.
-- Train textures (`Media/*.tga`) are generated by `python3 scripts/make_media.py` (no dependencies).
-- Deploy to the local client: `scripts/deploy.sh` (override target with `WOW_ADDONS=...`).
-- `tools/FollowTest` is a small probe addon used to check the client API; it is not packaged.
