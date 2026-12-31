@@ -1,5 +1,10 @@
 # ChooChoo
 
+[![Tests](https://github.com/sebastian-x86/choochoo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sebastian-x86/choochoo/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
+[![CurseForge version](https://img.shields.io/curseforge/v/1921776)](https://www.curseforge.com/wow/addons/choochoo-follow)
+[![CurseForge downloads](https://img.shields.io/curseforge/dt/1921776)](https://www.curseforge.com/wow/addons/choochoo-follow)
+
 Follow train addon for **WoW Forever** (Interface 16001).
 
 - **Follow me!** – ask your group to follow you (train button, key binding or `/choo req`).
@@ -38,50 +43,25 @@ states "All Rights Reserved". Permission to redistribute it remains unconfirmed.
 | `/choo options` | Open options |
 | `/choo status` | Print known follow states |
 
-## Roadmap
+## Issues
 
-- **Placement mode** – show a train for positioning without a group, accessible from the options and WoW's edit mode; check edit-mode support in Forever.
-- **UI mock testing** – investigate reusing the UI mock approach from WoW Cycle; ChooChoo currently has only a minimal options mock.
-- **Simultaneous joins** – investigate how to avoid branches when multiple players choose the same tail wagon at once.
-- **Multiple requests** – handle concurrent follow requests without silently overwriting an open request.
-- **Delayed status messages** – investigate how heartbeat delays can affect follow-cycle detection.
-- **Combat and secure buttons** – handle or clearly communicate stale follow targets when protected buttons cannot update in combat.
-- **Group changes and disconnects** – handle disappearing follow targets and missing status messages.
-- **Unknown distance** – review warnings when WoW cannot provide a reliable position.
-- **Repeated follow click** – avoid contradictory "stopped following" and "following" messages when follow ends during a repeat click; reproduce the exact event order in game.
-
-## In-game verification
-
-- [x] Hide train display in combat.
-- [ ] Train position when header buttons are hidden.
-- [ ] Guild/friend and combined follow-request settings.
-- [ ] Warnings when falling behind or losing follow.
-- [ ] Custom mouse bindings, growth directions and confirmation sounds.
-- [ ] Follow request from someone already following you.
+Roadmap, bugs and outstanding verification are tracked in
+[GitHub Issues](https://github.com/sebastian-x86/choochoo/issues).
+Hiding the train display in combat has been verified in game.
 
 ## Beta release preparation
 
-The planned first version is `0.1.0-beta`; see `CHANGELOG.md`. It has not been
-published or tagged. Before packaging or uploading:
-
-- Complete the outstanding in-game checks and decide which open roadmap items
-  are acceptable for a beta.
-- Confirm redistribution permission and licensing for all embedded libraries.
-  LibDataBroker's upstream repository has no license file, and its CurseForge
-  listing identifies the project as "All Rights Reserved".
-- Verify that the packager can fetch and embed the pinned CurseForge archives and
-  LibDataBroker commit in an end-to-end build.
-- Verify that the packager works with this repository's SHA-256 Git object format.
-- Verify that CurseForge project `1921776` supports WoW Forever 1.60.1.
+The planned first version is `0.1.0-beta`; see `CHANGELOG.md`. Release
+verification is tracked in [issue #9](https://github.com/sebastian-x86/choochoo/issues/9).
 
 GitHub Actions runs the Lua mock tests and luacheck on pushes and pull requests.
 The release workflow runs the same checks before packaging. A manual run of
-**Package and release** saves a test package as a workflow artifact without uploading; pushing an
-annotated version tag such as `0.1.0-beta` triggers an upload to CurseForge.
+**Package and release** saves a test package as a workflow artifact without
+uploading; pushing an annotated version tag such as `0.1.0-beta` triggers an
+upload to CurseForge.
 Add the CurseForge API token as the repository Actions secret `CF_API_KEY` before
 releasing; never commit the token. The BigWigsMods packager replaces
-`@project-version@` from the tag. Both workflows require committing and merging
-their files first, and the release process still needs an end-to-end test.
+`@project-version@` from the tag.
 
 ## Development
 
