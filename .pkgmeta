@@ -1,0 +1,29 @@
+package-as: ChooChoo
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+externals:
+  Libs/LibStub:
+    url: https://edge.forgecdn.net/files/937/452/LibStub-1.0.2-70000.zip
+    curse-slug: libstub
+  Libs/CallbackHandler-1.0:
+    url: https://edge.forgecdn.net/files/4167/614/CallbackHandler-1.0-1.0.9.zip
+    path: CallbackHandler-1.0
+    curse-slug: callbackhandler
+  Libs/LibDataBroker-1.1:
+    url: https://github.com/tekkub/libdatabroker-1-1.git
+    commit: 1a63ede0248c11aa1ee415187c1f9c9489ce3e02
+    curse-slug: libdatabroker-1-1
+  Libs/LibDBIcon-1.0:
+    url: https://edge.forgecdn.net/files/9278/071/LibDBIcon-1.0-v12.1.2.zip
+    path: LibDBIcon-1.0
+    curse-slug: libdbicon-1-0
+
+ignore:
+  - tools
+  - scripts
+  - tests
+  - .luacheckrc
+  - Libs/LibStub/tests

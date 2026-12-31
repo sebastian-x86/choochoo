@@ -1,0 +1,7 @@
+<Bindings>
+	<Binding name="CHOOCHOO_REQUEST" header="CHOOCHOO">ChooChoo_RequestFollow()</Binding>
+	<Binding name="CLICK ChooChooFollowButton:LeftButton"/>
+	<Binding name="CLICK ChooChooStopButton:LeftButton"/>
+	<Binding name="CLICK ChooChooFollowTargetButton:LeftButton"/>
+	<Binding name="CHOOCHOO_DECOUPLE">ChooChoo_Decouple()</Binding>
+</Bindings>

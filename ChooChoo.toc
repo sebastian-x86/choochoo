@@ -1,0 +1,19 @@
+## Interface: 16001
+## Title: ChooChoo
+## Notes: Follow train for your group: request follows, see the train and get alerted when it breaks.
+## Notes-deDE: Folge-Zug für deine Gruppe: Folgen anfordern, den Zug sehen und gewarnt werden, wenn er abreißt.
+## Version: @project-version@
+## X-License: GPL-3.0-only
+## X-Curse-Project-ID: 1921776
+## SavedVariables: ChooChooDB
+## IconTexture: Interface\Icons\inv_misc_toy_10
+
+embeds.xml
+
+Locales.lua
+Core.lua
+Comm.lua
+Dialog.lua
+Train.lua
+Options.lua
+Minimap.lua

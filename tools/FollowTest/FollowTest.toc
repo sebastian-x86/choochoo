@@ -1,0 +1,5 @@
+## Interface: 16001
+## Title: FollowTest
+## Notes: Prueft FollowUnit, Follow-Events und Addon-Kommunikation
+## Version: 0.0.1
+FollowTest.lua
