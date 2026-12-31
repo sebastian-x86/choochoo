@@ -57,6 +57,7 @@ jobs:
           name: choochoo-test-package
           path: .release/*.zip
           if-no-files-found: error
+          include-hidden-files: true
       - name: Upload to CurseForge
         if: github.event_name == 'push'
         uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2.7.0
